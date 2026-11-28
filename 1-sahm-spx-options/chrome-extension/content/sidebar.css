@@ -1,0 +1,1658 @@
+/* ==========================================================================
+   Prime | SPX Options Terminal — Institutional Dark-Mode Fintech UI
+   100% Scoped under #sahm-copilot-root (Zero Host Page Style Conflicts)
+   ========================================================================== */
+
+#sahm-copilot-root {
+  --prime-bg-obsidian: #0B0E14;
+  --prime-bg-surface: #121721;
+  --prime-bg-elevated: #171E2B;
+  --prime-bg-panel: rgba(11, 14, 20, 0.94);
+  --prime-bg-card: rgba(18, 23, 33, 0.88);
+  --prime-bg-card-hover: rgba(24, 31, 45, 0.96);
+  --prime-bg-glass: rgba(255, 255, 255, 0.03);
+
+  --prime-border: rgba(255, 255, 255, 0.08);
+  --prime-border-strong: rgba(255, 255, 255, 0.14);
+  --prime-border-gold: rgba(245, 158, 11, 0.36);
+  --prime-border-emerald: rgba(16, 185, 129, 0.36);
+  --prime-border-crimson: rgba(239, 68, 68, 0.38);
+
+  --prime-emerald: #10B981;
+  --prime-emerald-bright: #34D399;
+  --prime-emerald-glow: rgba(16, 185, 129, 0.28);
+  --prime-crimson: #EF4444;
+  --prime-crimson-bright: #F87171;
+  --prime-crimson-glow: rgba(239, 68, 68, 0.28);
+  --prime-gold: #F59E0B;
+  --prime-gold-bright: #FBBF24;
+  --prime-gold-glow: rgba(245, 158, 11, 0.28);
+  --prime-cyan: #38BDF8;
+
+  --prime-text-primary: #F8FAFC;
+  --prime-text-secondary: #94A3B8;
+  --prime-text-muted: #64748B;
+
+  /* Backward-compatible custom property aliases for inline styles */
+  --copilot-bg-base: var(--prime-bg-obsidian);
+  --copilot-bg-primary: var(--prime-bg-panel);
+  --copilot-bg-card: var(--prime-bg-card);
+  --copilot-bg-card-hover: var(--prime-bg-card-hover);
+  --copilot-bg-glass: var(--prime-bg-glass);
+  --copilot-border: var(--prime-border);
+  --copilot-border-hover: var(--prime-border-gold);
+  --copilot-border-glow: var(--prime-emerald-glow);
+  --copilot-text-primary: var(--prime-text-primary);
+  --copilot-text-secondary: var(--prime-text-secondary);
+  --copilot-text-muted: var(--prime-text-muted);
+  --copilot-bullish: var(--prime-emerald);
+  --copilot-bullish-glow: var(--prime-emerald-glow);
+  --copilot-bearish: var(--prime-crimson);
+  --copilot-bearish-glow: var(--prime-crimson-glow);
+  --copilot-warning: var(--prime-gold);
+  --copilot-warning-glow: var(--prime-gold-glow);
+  --copilot-cyan: var(--prime-cyan);
+
+  --copilot-font: 'Cairo', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --copilot-radius-xs: 4px;
+  --copilot-radius-sm: 7px;
+  --copilot-radius-md: 11px;
+  --copilot-radius-lg: 15px;
+  --copilot-radius-xl: 18px;
+  --copilot-glass-blur: blur(22px) saturate(165%);
+  --copilot-shadow-deep: 0 24px 60px -10px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+
+  position: fixed;
+  top: 70px;
+  left: 20px;
+  z-index: 2147483640;
+  font-family: var(--copilot-font);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--prime-text-primary);
+  direction: rtl;
+  text-align: right;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+#sahm-copilot-root *,
+#sahm-copilot-root *::before,
+#sahm-copilot-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+}
+
+#sahm-copilot-root button {
+  font-family: inherit;
+  outline: none;
+}
+
+#sahm-copilot-root code {
+  font-family: ui-monospace, 'Cascadia Code', 'Fira Code', monospace;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10.5px;
+}
+
+/* ==========================================================================
+   Main Floating Institutional Panel
+   ========================================================================== */
+#sahm-copilot-root .copilot-panel {
+  width: 448px;
+  max-height: calc(100vh - 85px);
+  background: var(--prime-bg-panel);
+  border: 1px solid var(--prime-border);
+  border-radius: var(--copilot-radius-lg);
+  box-shadow: var(--copilot-shadow-deep);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: var(--copilot-glass-blur);
+  -webkit-backdrop-filter: var(--copilot-glass-blur);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+#sahm-copilot-root .copilot-panel.collapsed {
+  display: none;
+}
+
+/* ==========================================================================
+   Premium Institutional Header Bar
+   ========================================================================== */
+#sahm-copilot-root .copilot-header {
+  background: linear-gradient(180deg, #151C28 0%, #0E131C 100%);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--prime-border);
+  box-shadow: inset 0 1px 0 rgba(245, 158, 11, 0.16);
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#sahm-copilot-root .copilot-header:active {
+  cursor: grabbing;
+}
+
+#sahm-copilot-root .copilot-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#sahm-copilot-root .prime-logo-emblem,
+#sahm-copilot-root .copilot-logo-badge {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(145deg, #192130 0%, #0B0E14 100%);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.18), inset 0 0 8px rgba(16, 185, 129, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#sahm-copilot-root .prime-logo-emblem:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.32);
+}
+
+#sahm-copilot-root .prime-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+#sahm-copilot-root .prime-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#sahm-copilot-root .copilot-app-title {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: var(--prime-text-primary);
+  letter-spacing: 0.3px;
+  line-height: 1.1;
+}
+
+#sahm-copilot-root .prime-version-badge {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--prime-gold-bright);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 1px 6px;
+  border-radius: 999px;
+  letter-spacing: 0.3px;
+  direction: ltr;
+  line-height: 1.3;
+}
+
+#sahm-copilot-root .prime-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+#sahm-copilot-root .prime-subtitle {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: var(--prime-text-muted);
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+#sahm-copilot-root .copilot-status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--prime-text-secondary);
+  background: rgba(11, 14, 20, 0.75);
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--prime-border);
+  white-space: nowrap;
+  direction: ltr;
+}
+
+#sahm-copilot-root .copilot-status-indicator.is-live {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: var(--prime-emerald-bright);
+}
+
+#sahm-copilot-root .copilot-status-indicator.is-offline {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--prime-crimson-bright);
+}
+
+#sahm-copilot-root .copilot-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #64748b;
+  flex-shrink: 0;
+}
+
+#sahm-copilot-root .copilot-dot.connected {
+  background: var(--prime-emerald);
+  box-shadow: 0 0 8px var(--prime-emerald);
+  animation: prime-live-pulse 1.8s infinite ease-in-out;
+}
+
+#sahm-copilot-root .copilot-dot.disconnected {
+  background: var(--prime-crimson);
+  box-shadow: 0 0 8px var(--prime-crimson);
+}
+
+@keyframes prime-live-pulse {
+  0% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+  50% { transform: scale(1.12); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+#sahm-copilot-root .copilot-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+#sahm-copilot-root .copilot-btn-icon {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--prime-border);
+  color: var(--prime-text-secondary);
+  cursor: pointer;
+  padding: 5px 6px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+}
+
+#sahm-copilot-root .copilot-btn-icon:hover {
+  color: var(--prime-gold-bright);
+  border-color: var(--prime-border-gold);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+/* Header Zoom Scale Controls */
+#sahm-copilot-root .copilot-zoom-controls {
+  display: flex;
+  align-items: center;
+  background: rgba(11, 14, 20, 0.8);
+  border: 1px solid var(--prime-border);
+  border-radius: 7px;
+  padding: 2px 3px;
+  gap: 2px;
+}
+
+#sahm-copilot-root .copilot-btn-zoom {
+  background: transparent;
+  border: none;
+  color: var(--prime-text-secondary);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#sahm-copilot-root .copilot-btn-zoom:hover {
+  color: var(--prime-text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#sahm-copilot-root .copilot-btn-zoom:active {
+  transform: scale(0.92);
+}
+
+#sahm-copilot-root .copilot-btn-zoom.copilot-zoom-badge {
+  color: var(--prime-gold-bright);
+  font-size: 9.5px;
+  padding: 2px 4px;
+  min-width: 34px;
+  text-align: center;
+}
+
+#sahm-copilot-root .copilot-btn-zoom.copilot-zoom-badge:hover {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Server-Driven Announcement Banner
+   ========================================================================== */
+#sahm-copilot-root .prime-announcement-banner {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.16) 0%, rgba(16, 185, 129, 0.1) 100%);
+  border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #FEF3C7;
+  animation: prime-slide-down 0.25s ease;
+}
+
+#sahm-copilot-root .prime-announcement-banner.hidden {
+  display: none;
+}
+
+#sahm-copilot-root .prime-announcement-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.4;
+  flex: 1;
+}
+
+#sahm-copilot-root .prime-announcement-close {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FDE68A;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+#sahm-copilot-root .prime-announcement-close:hover {
+  background: rgba(245, 158, 11, 0.25);
+  color: #ffffff;
+}
+
+@keyframes prime-slide-down {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Institutional Market Switcher & Strategy Bar
+   ========================================================================== */
+#sahm-copilot-root .copilot-market-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0D1119;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--prime-border);
+}
+
+#sahm-copilot-root .copilot-market-switch-group {
+  display: flex;
+  background: var(--prime-bg-obsidian);
+  border: 1px solid var(--prime-border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 3px;
+}
+
+#sahm-copilot-root .copilot-market-btn {
+  background: transparent;
+  border: none;
+  color: var(--prime-text-secondary);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#sahm-copilot-root .copilot-market-btn:hover {
+  color: var(--prime-text-primary);
+}
+
+#sahm-copilot-root .copilot-market-btn.active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(217, 119, 6, 0.18) 100%);
+  color: var(--prime-gold-bright);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.18);
+}
+
+#sahm-copilot-root .copilot-market-btn.active.sa-active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.18) 100%);
+  color: var(--prime-emerald-bright);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.18);
+}
+
+#sahm-copilot-root .copilot-session-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#sahm-copilot-root .session-open {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--prime-emerald-bright);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+#sahm-copilot-root .session-premarket {
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--prime-gold-bright);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+#sahm-copilot-root .session-overnight {
+  background: rgba(99, 102, 241, 0.16);
+  color: #A5B4FC;
+  border: 1px solid rgba(99, 102, 241, 0.32);
+}
+
+#sahm-copilot-root .session-closed {
+  background: rgba(239, 68, 68, 0.14);
+  color: var(--prime-crimson-bright);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+/* Strategy Selector Bar */
+#sahm-copilot-root .copilot-strategy-bar {
+  background: #10151F;
+  border-bottom: 1px solid var(--prime-border);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#sahm-copilot-root .copilot-strategy-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#sahm-copilot-root .copilot-strategy-mode-toggle {
+  display: flex;
+  gap: 3px;
+  background: var(--prime-bg-obsidian);
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--prime-border);
+}
+
+#sahm-copilot-root .copilot-mode-btn {
+  background: transparent;
+  border: none;
+  color: var(--prime-text-muted);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+#sahm-copilot-root .copilot-mode-btn.active {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--prime-gold-bright);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+#sahm-copilot-root .copilot-strategy-pill-list {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+#sahm-copilot-root .copilot-strategy-pill-list::-webkit-scrollbar {
+  height: 3px;
+}
+
+#sahm-copilot-root .copilot-strategy-pill-list::-webkit-scrollbar-thumb {
+  background: #273244;
+  border-radius: 3px;
+}
+
+#sahm-copilot-root .copilot-strat-pill {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--prime-border);
+  color: var(--prime-text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+#sahm-copilot-root .copilot-strat-pill:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--prime-text-primary);
+}
+
+#sahm-copilot-root .copilot-strat-pill.active {
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--prime-emerald-bright);
+  border-color: rgba(16, 185, 129, 0.45);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Navigation Tabs & Diagnostic Bar
+   ========================================================================== */
+#sahm-copilot-root .copilot-nav {
+  display: flex;
+  background: #0B0E14;
+  border-bottom: 1px solid var(--prime-border);
+  padding: 0 4px;
+  overflow-x: auto;
+}
+
+#sahm-copilot-root .copilot-nav::-webkit-scrollbar {
+  height: 2px;
+}
+
+#sahm-copilot-root .copilot-tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--prime-text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 9px 6px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#sahm-copilot-root .copilot-tab-btn:hover {
+  color: var(--prime-text-primary);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+#sahm-copilot-root .copilot-tab-btn.active {
+  color: var(--prime-gold-bright);
+  border-bottom-color: var(--prime-gold);
+  background: rgba(245, 158, 11, 0.07);
+  font-weight: 800;
+}
+
+#sahm-copilot-root .copilot-tab-btn.highlight-pulse {
+  color: var(--prime-gold);
+  border-bottom-color: var(--prime-gold);
+  animation: prime-tab-pulse 1.8s infinite;
+}
+
+@keyframes prime-tab-pulse {
+  0% { background: rgba(245, 158, 11, 0.04); }
+  50% { background: rgba(245, 158, 11, 0.16); }
+  100% { background: rgba(245, 158, 11, 0.04); }
+}
+
+#sahm-copilot-root .copilot-diag-bar {
+  background: #0D1119;
+  border-bottom: 1px solid var(--prime-border);
+  padding: 5px 12px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--prime-text-secondary);
+}
+
+#sahm-copilot-root .copilot-diag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--prime-emerald-bright);
+  max-width: 295px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sahm-copilot-root .copilot-diag-badge.flash {
+  animation: prime-diag-flash 0.4s ease;
+}
+
+@keyframes prime-diag-flash {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* ==========================================================================
+   Scrollable Terminal Body
+   ========================================================================== */
+#sahm-copilot-root .copilot-body {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 160px;
+  max-height: calc(100vh - 275px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.03), transparent 45%),
+              radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.03), transparent 45%);
+}
+
+#sahm-copilot-root .copilot-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+#sahm-copilot-root .copilot-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}
+
+#sahm-copilot-root .copilot-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.35);
+}
+
+/* ==========================================================================
+   Market Regime Banners
+   ========================================================================== */
+#sahm-copilot-root .copilot-market-banner {
+  padding: 11px 13px;
+  border-radius: var(--copilot-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--prime-border);
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+#sahm-copilot-root .copilot-market-banner.bullish {
+  background: linear-gradient(120deg, rgba(16, 185, 129, 0.13) 0%, rgba(18, 23, 33, 0.92) 100%);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: var(--prime-emerald-bright);
+}
+
+#sahm-copilot-root .copilot-market-banner.bearish {
+  background: linear-gradient(120deg, rgba(239, 68, 68, 0.13) 0%, rgba(18, 23, 33, 0.92) 100%);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--prime-crimson-bright);
+}
+
+#sahm-copilot-root .copilot-market-banner.sideways-warning {
+  background: linear-gradient(120deg, rgba(245, 158, 11, 0.12) 0%, rgba(18, 23, 33, 0.92) 100%);
+  border-color: rgba(245, 158, 11, 0.36);
+  color: var(--prime-gold-bright);
+}
+
+#sahm-copilot-root .copilot-market-banner.crisis-defense {
+  background: linear-gradient(120deg, rgba(239, 68, 68, 0.2) 0%, rgba(18, 23, 33, 0.95) 100%);
+  border-color: var(--prime-crimson);
+  color: #FEE2E2;
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.2);
+}
+
+#sahm-copilot-root .banner-detail {
+  font-size: 11px;
+  color: var(--prime-text-secondary);
+  line-height: 1.45;
+  margin-top: 3px;
+}
+
+#sahm-copilot-root .copilot-warning-badge {
+  border-radius: 6px;
+  font-weight: 800;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Modular Institutional Glass Cards & Signal Pills
+   ========================================================================== */
+#sahm-copilot-root .copilot-card {
+  background: var(--prime-bg-card);
+  border: 1px solid var(--prime-border);
+  border-radius: var(--copilot-radius-md);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#sahm-copilot-root .copilot-card:hover {
+  border-color: var(--prime-border-strong);
+}
+
+#sahm-copilot-root .copilot-card-title {
+  font-size: 11px;
+  color: var(--prime-text-secondary);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Fast-Scan Signal Data Pills Row */
+#sahm-copilot-root .prime-signal-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+#sahm-copilot-root .prime-data-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(11, 14, 20, 0.85);
+  border: 1px solid var(--prime-border);
+  color: var(--prime-text-secondary);
+  white-space: nowrap;
+}
+
+#sahm-copilot-root .prime-data-pill.pill-strike {
+  border-color: rgba(245, 158, 11, 0.35);
+  color: var(--prime-gold-bright);
+  background: rgba(245, 158, 11, 0.09);
+}
+
+#sahm-copilot-root .prime-data-pill.pill-entry {
+  border-color: rgba(56, 189, 248, 0.35);
+  color: var(--prime-cyan);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+#sahm-copilot-root .prime-data-pill.pill-tp {
+  border-color: rgba(16, 185, 129, 0.35);
+  color: var(--prime-emerald-bright);
+  background: rgba(16, 185, 129, 0.09);
+}
+
+#sahm-copilot-root .prime-data-pill.pill-sl {
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--prime-crimson-bright);
+  background: rgba(239, 68, 68, 0.09);
+}
+
+#sahm-copilot-root .prime-data-pill.pill-flow {
+  border-color: rgba(16, 185, 129, 0.28);
+  color: var(--prime-emerald);
+}
+
+#sahm-copilot-root .prime-data-pill.pill-momentum {
+  border-color: rgba(245, 158, 11, 0.28);
+  color: var(--prime-gold);
+}
+
+/* Order Flow Liquidity Bar */
+#sahm-copilot-root .copilot-liquidity-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+#sahm-copilot-root .copilot-liquidity-labels .buy-val { color: var(--prime-emerald-bright); }
+#sahm-copilot-root .copilot-liquidity-labels .sell-val { color: var(--prime-crimson-bright); }
+
+#sahm-copilot-root .copilot-liquidity-bar {
+  height: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+}
+
+#sahm-copilot-root .copilot-bar-buy {
+  background: linear-gradient(90deg, #059669 0%, #10B981 100%);
+  height: 100%;
+  transition: width 0.35s ease;
+}
+
+#sahm-copilot-root .copilot-bar-sell {
+  background: linear-gradient(90deg, #EF4444 0%, #DC2626 100%);
+  height: 100%;
+  transition: width 0.35s ease;
+}
+
+/* Level Grid */
+#sahm-copilot-root .copilot-levels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  background: var(--prime-bg-obsidian);
+  padding: 8px 6px;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid var(--prime-border);
+}
+
+#sahm-copilot-root .copilot-level-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#sahm-copilot-root .copilot-level-label {
+  font-size: 9px;
+  color: var(--prime-text-muted);
+  font-weight: 700;
+}
+
+#sahm-copilot-root .copilot-level-val {
+  font-size: 12.5px;
+  font-weight: 900;
+}
+
+#sahm-copilot-root .val-entry { color: var(--prime-cyan); }
+#sahm-copilot-root .val-tp { color: var(--prime-emerald-bright); }
+#sahm-copilot-root .val-sl { color: var(--prime-crimson-bright); }
+#sahm-copilot-root .val-rr { color: var(--prime-gold-bright); }
+
+/* Next-Session AI Predictor Card */
+#sahm-copilot-root .copilot-pred-card {
+  background: linear-gradient(135deg, rgba(24, 31, 45, 0.92) 0%, rgba(11, 14, 20, 0.96) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: var(--copilot-radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+#sahm-copilot-root .copilot-pred-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#sahm-copilot-root .copilot-pred-badge {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  color: #0B0E14;
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 6px;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
+}
+
+/* 4D Stock Analyzer Grid */
+#sahm-copilot-root .copilot-4d-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+#sahm-copilot-root .copilot-4d-box {
+  background: var(--prime-bg-obsidian);
+  border: 1px solid var(--prime-border);
+  border-radius: 9px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.2s ease;
+}
+
+#sahm-copilot-root .copilot-4d-box:hover {
+  border-color: var(--prime-border-strong);
+}
+
+#sahm-copilot-root .copilot-4d-box-title {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--prime-text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* News Sentiment Item */
+#sahm-copilot-root .copilot-news-item {
+  font-size: 11px;
+  padding: 7px 9px;
+  background: var(--prime-bg-obsidian);
+  border-radius: 7px;
+  border-right: 3px solid #64748b;
+  line-height: 1.45;
+  color: var(--prime-text-secondary);
+}
+
+#sahm-copilot-root .copilot-news-item.bullish {
+  border-right-color: var(--prime-emerald);
+}
+
+#sahm-copilot-root .copilot-news-item.bearish {
+  border-right-color: var(--prime-crimson);
+}
+
+/* Quantitative SPX Options Recommendation Card */
+#sahm-copilot-root .copilot-opt-card {
+  background: var(--prime-bg-card);
+  border: 1px solid var(--prime-border);
+  border-radius: var(--copilot-radius-md);
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#sahm-copilot-root .copilot-opt-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--prime-border-strong);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+#sahm-copilot-root .copilot-opt-card.call {
+  border-right: 4px solid var(--prime-emerald);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.06) 0%, rgba(18, 23, 33, 0.94) 100%);
+}
+
+#sahm-copilot-root .copilot-opt-card.put {
+  border-right: 4px solid var(--prime-crimson);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.06) 0%, rgba(18, 23, 33, 0.94) 100%);
+}
+
+/* Portfolio Positions */
+#sahm-copilot-root .copilot-portfolio-item {
+  background: var(--prime-bg-card);
+  border: 1px solid var(--prime-border);
+  border-radius: var(--copilot-radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#sahm-copilot-root .copilot-action-badge {
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-weight: 800;
+  font-size: 10.5px;
+}
+
+#sahm-copilot-root .badge-hold {
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--prime-cyan);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+#sahm-copilot-root .badge-trim {
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--prime-gold-bright);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+#sahm-copilot-root .badge-exit {
+  background: rgba(239, 68, 68, 0.14);
+  color: var(--prime-crimson-bright);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  animation: prime-live-pulse 1.8s infinite;
+}
+
+/* ==========================================================================
+   Floating Trigger Bubble (Collapsed State)
+   ========================================================================== */
+#sahm-copilot-root .copilot-bubble-trigger {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(145deg, #161E2E 0%, #0B0E14 100%);
+  border: 1.5px solid var(--prime-gold);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), 0 0 18px rgba(245, 158, 11, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#sahm-copilot-root .copilot-bubble-trigger:hover {
+  transform: scale(1.07);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8), 0 0 24px rgba(16, 185, 129, 0.32);
+}
+
+#sahm-copilot-root .copilot-bubble-trigger.hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   Action Footer & Permanent Developer Credit Bar (Zeyad Badawy)
+   ========================================================================== */
+#sahm-copilot-root .copilot-footer {
+  padding: 7px 12px;
+  background: #0D1119;
+  border-top: 1px solid var(--prime-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#sahm-copilot-root .copilot-btn-inspect {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(217, 119, 6, 0.14) 100%);
+  color: var(--prime-gold-bright);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+#sahm-copilot-root .copilot-btn-inspect:hover {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.3) 0%, rgba(217, 119, 6, 0.24) 100%);
+  border-color: var(--prime-gold);
+  color: #FFFFFF;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.28);
+}
+
+#sahm-copilot-root .prime-dev-footer {
+  padding: 7px 12px;
+  background: linear-gradient(180deg, #090C12 0%, #07090E 100%);
+  border-top: 1px solid rgba(245, 158, 11, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+#sahm-copilot-root .prime-dev-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(18, 23, 33, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #CBD5E1;
+  line-height: 1.3;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#sahm-copilot-root .prime-dev-credit b {
+  color: var(--prime-gold-bright);
+  font-weight: 800;
+}
+
+#sahm-copilot-root .prime-dev-sep {
+  color: rgba(255, 255, 255, 0.22);
+}
+
+#sahm-copilot-root .prime-dev-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+#sahm-copilot-root .prime-social-btn {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: var(--prime-bg-surface);
+  border: 1px solid var(--prime-border);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+#sahm-copilot-root .prime-social-btn.whatsapp {
+  color: var(--prime-emerald);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+#sahm-copilot-root .prime-social-btn.whatsapp:hover {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: var(--prime-emerald);
+  color: #6EE7B7;
+  transform: translateY(-1px);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.4);
+}
+
+#sahm-copilot-root .prime-social-btn.instagram {
+  color: var(--prime-gold-bright);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+#sahm-copilot-root .prime-social-btn.instagram:hover {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(244, 63, 94, 0.22) 100%);
+  border-color: #FB7185;
+  color: #FDA4AF;
+  transform: translateY(-1px);
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.35);
+}
+
+#sahm-copilot-root .prime-social-btn[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%) translateY(3px);
+  background: #0B0E14;
+  color: #F8FAFC;
+  border: 1px solid var(--prime-border-strong);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 10;
+}
+
+#sahm-copilot-root .prime-social-btn[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   Execution Tracking, Locked Entry & Proximity Alerts
+   ========================================================================== */
+#sahm-copilot-root .copilot-btn-track-trade {
+  width: 100%;
+  margin-top: 8px;
+  background: linear-gradient(135deg, #161E2E 0%, #0E131C 100%);
+  color: var(--prime-cyan);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+#sahm-copilot-root .copilot-btn-track-trade:hover {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: var(--prime-cyan);
+  color: var(--prime-text-primary);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.28);
+}
+
+#sahm-copilot-root .copilot-btn-track-trade.tracked {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(5, 150, 105, 0.18) 100%);
+  border: 1px solid var(--prime-emerald);
+  color: var(--prime-emerald-bright);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.28);
+}
+
+#sahm-copilot-root .copilot-btn-track-trade.tracked:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: var(--prime-crimson);
+  color: var(--prime-crimson-bright);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.28);
+}
+
+#sahm-copilot-root .copilot-locked-comparison {
+  margin-top: 8px;
+  background: var(--prime-bg-obsidian);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#sahm-copilot-root .copilot-locked-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#sahm-copilot-root .copilot-locked-label {
+  font-size: 9px;
+  color: var(--prime-text-secondary);
+  font-weight: 700;
+}
+
+#sahm-copilot-root .copilot-locked-val {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--prime-text-primary);
+}
+
+#sahm-copilot-root .copilot-proximity-alert {
+  margin-bottom: 10px;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: prime-pulse-border 1.5s infinite;
+}
+
+#sahm-copilot-root .copilot-proximity-alert.warning {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid var(--prime-crimson);
+  color: #FCA5A5;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.26);
+}
+
+#sahm-copilot-root .copilot-proximity-alert.target {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid var(--prime-emerald);
+  color: var(--prime-emerald-bright);
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.26);
+}
+
+#sahm-copilot-root .copilot-overnight-banner {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.18) 0%, rgba(18, 23, 33, 0.9) 100%);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#sahm-copilot-root .copilot-overnight-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  color: #C7D2FE;
+}
+
+#sahm-copilot-root .copilot-overnight-notice {
+  font-size: 10px;
+  color: var(--prime-text-secondary);
+  line-height: 1.45;
+}
+
+@keyframes prime-pulse-border {
+  0% { box-shadow: 0 0 4px rgba(239, 68, 68, 0.25); }
+  50% { box-shadow: 0 0 16px rgba(239, 68, 68, 0.65); }
+  100% { box-shadow: 0 0 4px rgba(239, 68, 68, 0.25); }
+}
+
+#sahm-copilot-root .copilot-active-positions-drawer {
+  background: linear-gradient(135deg, rgba(18, 23, 33, 0.96) 0%, rgba(11, 14, 20, 0.98) 100%);
+  border: 1.5px solid rgba(245, 158, 11, 0.55);
+  border-radius: 11px;
+  padding: 10px 12px;
+  margin-top: 8px;
+  margin-bottom: 10px;
+  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.12);
+}
+
+#sahm-copilot-root .copilot-executed-trade-card {
+  background: var(--prime-bg-obsidian);
+  border: 1px solid var(--prime-border);
+  border-radius: 9px;
+  padding: 9px 10px;
+  transition: all 0.2s ease;
+}
+
+#sahm-copilot-root .copilot-executed-trade-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+#sahm-copilot-root .copilot-btn-price-tier {
+  padding: 6px 4px;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 7px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+#sahm-copilot-root .copilot-btn-price-tier:hover {
+  filter: brightness(1.15);
+}
+
+#sahm-copilot-root .copilot-btn-price-tier.active {
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.22);
+}
+
+#sahm-copilot-root .copilot-dip-tactical-box {
+  background: var(--prime-bg-obsidian);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-top: 6px;
+}
+
+#sahm-copilot-root .copilot-btn-compact-toggle {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--prime-border);
+  color: var(--prime-text-secondary);
+}
+
+#sahm-copilot-root .copilot-btn-compact-toggle:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--prime-text-primary);
+  border-color: var(--prime-border-gold);
+}
+
+#sahm-copilot-root .copilot-btn-compact-toggle.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.22) 100%) !important;
+  border: 1px solid var(--prime-emerald) !important;
+  color: var(--prime-emerald-bright) !important;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.25) !important;
+}
+
+/* ==========================================================================
+   Quantitative Target Probability Box & Badges
+   ========================================================================== */
+#sahm-copilot-root .copilot-prob-box {
+  background: var(--prime-bg-obsidian);
+  border: 1px solid var(--prime-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-top: 6px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#sahm-copilot-root .copilot-prob-box:hover {
+  border-color: rgba(245, 158, 11, 0.38);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+#sahm-copilot-root .copilot-prob-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+#sahm-copilot-root .copilot-prob-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--prime-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#sahm-copilot-root .copilot-prob-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+#sahm-copilot-root .copilot-prob-badge.high {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: var(--prime-emerald-bright);
+}
+
+#sahm-copilot-root .copilot-prob-badge.medium {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: var(--prime-gold-bright);
+}
+
+#sahm-copilot-root .copilot-prob-badge.low {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #FCA5A5;
+}
+
+#sahm-copilot-root .copilot-prob-bar-container {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+#sahm-copilot-root .copilot-prob-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+#sahm-copilot-root .copilot-prob-bar-fill.high {
+  background: linear-gradient(90deg, #059669 0%, #10B981 100%);
+}
+
+#sahm-copilot-root .copilot-prob-bar-fill.medium {
+  background: linear-gradient(90deg, #D97706 0%, #F59E0B 100%);
+}
+
+#sahm-copilot-root .copilot-prob-bar-fill.low {
+  background: linear-gradient(90deg, #B91C1C 0%, #EF4444 100%);
+}
+
+#sahm-copilot-root .copilot-prob-metrics-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  gap: 5px;
+  background: rgba(18, 23, 33, 0.7);
+  padding: 6px 8px;
+  border-radius: 6px;
+  text-align: center;
+  align-items: center;
+  border: 1px solid var(--prime-border);
+}
+
+#sahm-copilot-root .copilot-prob-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#sahm-copilot-root .prob-metric-label {
+  font-size: 8.5px;
+  color: var(--prime-text-secondary);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#sahm-copilot-root .prob-metric-val {
+  font-size: 12px;
+  font-weight: 900;
+}
+
+#sahm-copilot-root .prob-metric-val.val-high { color: var(--prime-emerald-bright); }
+#sahm-copilot-root .prob-metric-val.val-medium { color: var(--prime-gold-bright); }
+#sahm-copilot-root .prob-metric-val.val-low { color: var(--prime-crimson-bright); }
+#sahm-copilot-root .prob-metric-val.val-move {
+  color: var(--prime-cyan);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   Wave Duration Predictor & Hysteresis Badges
+   ========================================================================== */
+#sahm-copilot-root .copilot-wave-duration-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: var(--prime-bg-obsidian);
+  border: 1px solid var(--prime-border);
+  border-radius: 7px;
+  padding: 6px 10px;
+  margin-top: 6px;
+  margin-bottom: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--prime-cyan);
+  line-height: 1.4;
+}
+
+#sahm-copilot-root .copilot-wave-duration-badge.gamma-chop {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: var(--prime-gold-bright);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, #0B0E14 100%);
+}
+
+#sahm-copilot-root .copilot-wave-duration-badge.bullish-wave {
+  border-color: rgba(16, 185, 129, 0.45);
+  color: var(--prime-emerald-bright);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, #0B0E14 100%);
+}
+
+#sahm-copilot-root .copilot-wave-duration-badge.bearish-wave {
+  border-color: rgba(239, 68, 68, 0.45);
+  color: var(--prime-crimson-bright);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, #0B0E14 100%);
+}
+
+/* ==========================================================================
+   Active Trade Monitor: Elastic Stop, Contract Burn & Profit Lock
+   ========================================================================== */
+@keyframes prime-burn-flash {
+  0% { background: rgba(239, 68, 68, 0.22); border-color: #EF4444; box-shadow: 0 0 4px rgba(239, 68, 68, 0.4); }
+  50% { background: rgba(239, 68, 68, 0.5); border-color: #F87171; box-shadow: 0 0 18px rgba(239, 68, 68, 0.85); }
+  100% { background: rgba(239, 68, 68, 0.22); border-color: #EF4444; box-shadow: 0 0 4px rgba(239, 68, 68, 0.4); }
+}
+
+#sahm-copilot-root .copilot-contract-burn-banner {
+  animation: prime-burn-flash 1.3s infinite ease-in-out;
+  border: 1.5px solid var(--prime-crimson);
+  border-radius: 7px;
+  padding: 7px 10px;
+  margin-top: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.45;
+}
+
+#sahm-copilot-root .copilot-elastic-stop-banner {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, #0B0E14 100%);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 7px;
+  padding: 6px 10px;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #7DD3FC;
+  line-height: 1.4;
+}
+
+#sahm-copilot-root .copilot-profit-lock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 5px;
+  margin-top: 5px;
+}
+
+#sahm-copilot-root .copilot-profit-lock-badge.breakeven {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7DD3FC;
+}
+
+#sahm-copilot-root .copilot-profit-lock-badge.trailed {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  color: var(--prime-emerald-bright);
+}
+
+/* ==========================================================================
+   TradingView Real-Time SPX Bridge Banner
+   ========================================================================== */
+#sahm-copilot-root .copilot-tv-bridge-banner {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(18, 23, 33, 0.94) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 9px;
+  padding: 8px 12px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--prime-emerald-bright);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.16);
+  line-height: 1.4;
+  direction: rtl;
+  user-select: none;
+}
+
+#sahm-copilot-root .copilot-tv-bridge-banner .tv-pulse-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--prime-emerald);
+  box-shadow: 0 0 8px var(--prime-emerald);
+  animation: prime-live-pulse 1.8s infinite;
+}
